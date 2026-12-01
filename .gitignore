@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 模型权重不进仓库
+weights/
+*.pt
+*.onnx
+*.engine
+
+# 运行产物
+outputs/
+assets/*.mp4
+assets/*.avi
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store

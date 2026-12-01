@@ -1,0 +1,27 @@
+# 取流与推理参数
+source: rtsp://user:pass@192.168.1.10:554/stream
+weights: yolo11n.pt
+conf: 0.25
+iou: 0.5
+imgsz: 640
+sample_fps: 5
+track: true
+
+# 规则：名字要和 core/rules.py 的 RULES 对上
+rules:
+  - name: count
+    labels: ["person"]
+    max_count: 6
+    cooldown_sec: 15
+
+  - name: region
+    labels: ["person"]
+    dwell_sec: 8
+    polygon: [[0.15, 0.25], [0.85, 0.25], [0.85, 0.95], [0.15, 0.95]]
+    cooldown_sec: 30
+
+# 事件
+output:
+  jsonl: outputs/events.jsonl
+  snapshots: outputs/snapshots
+  webhook: ""
